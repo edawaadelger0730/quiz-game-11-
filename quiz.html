@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Нийгмийн хамгааллын тэгш хүртээмж</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; background: linear-gradient(135deg, #6dd5ed, #2193b0); color: white; }
+  .quiz-box { max-width: 600px; margin: 50px auto; padding: 20px; background: rgba(0,0,0,0.5); border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.7); }
+  h1 { font-size: 28px; }
+  .question { font-size: 22px; margin: 20px 0; }
+  button { padding: 10px 20px; margin: 10px; font-size: 18px; border-radius: 10px; border: none; cursor: pointer; transition: 0.3s; }
+  button:hover { transform: scale(1.1); }
+  .correct { background: #4CAF50; }
+  .wrong { background: #E53935; }
+  #timer { font-size: 20px; margin: 15px 0; }
+  #lives { font-size: 20px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<div class="quiz-box">
+  <h1>Нийгмийн хамгааллын тэгш хүртээмж</h1>
+  <div id="lives">Ам: ❤️❤️❤️</div>
+  <div id="timer">⏳ 10 секунд</div>
+  <div class="question" id="question">Асуулт энд гарна</div>
+  <div id="answers"></div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "Нийгмийн хамгааллын тэгш хүртээмжийн гол зорилго юу вэ?",
+    options: ["Ядуурлыг бууруулах", "Эдийн засгийг өсгөх", "Шинжлэх ухааны хөгжил"],
+    correct: 0
+  },
+  {
+    q: "Нийгмийн хамгааллыг хамгийн их баталгаажуулдаг зүйл?",
+    options: ["Үндсэн хууль", "Спорт", "Уран зохиол"],
+    correct: 0
+  },
+  {
+    q: "Нийгмийн хамгааллын тэгш хүртээмжийг хангахгүй бол юу үүсдэг вэ?",
+    options: ["Шударга бус байдал", "Шинэ бизнес", "Аялал жуулчлал"],
+    correct: 0
+  }
+];
+
+let current = 0;
+let lives = 3;
+let timer;
+let timeLeft = 10;
+
+function showQuestion() {
+  document.getElementById("question").innerText = questions[current].q;
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+  questions[current].options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = () => checkAnswer(i);
+    answersDiv.appendChild(btn);
+  });
+  resetTimer();
+}
+
+function checkAnswer(i) {
+  if (i === questions[current].correct) {
+    alert("✅ Зөв хариуллаа!");
+    nextQuestion();
+  } else {
+    lives--;
+    document.getElementById("lives").innerText = "Ам: " + "❤️".repeat(lives);
+    alert("❌ Буруу! Дахин оролдоорой.");
+    if (lives === 0) { endGame(); }
+  }
+}
+
+function resetTimer() {
+  clearInterval(timer);
+  timeLeft = 10;
+  document.getElementById("timer").innerText = "⏳ " + timeLeft + " секунд";
+  timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("timer").innerText = "⏳ " + timeLeft + " секунд";
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      lives--;
+      document.getElementById("lives").innerText = "Ам: " + "❤️".repeat(lives);
+      alert("⏰ Цаг дууслаа!");
+      if (lives === 0) { endGame(); }
+      else nextQuestion();
+    }
+  }, 1000);
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    alert("🎉 Танд баяр хүргэе! Бүх асуултыг давлаа.");
+  }
+}
+
+function endGame() {
+  alert("💀 Тоглоом дууслаа!");
+  location.reload();
+}
+
+showQuestion();
+</script>
+</body>
+</html>
